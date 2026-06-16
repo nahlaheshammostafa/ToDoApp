@@ -1,0 +1,88 @@
+@using InfiniLore.Lucide
+@using MudBlazor
+@using TodoApp.Application.ToDoItems.Contracts
+@using TodoApp.Application.ToDoItems.Dtos
+@inject NavigationManager NavigationManager
+@inject IToDoItemAppService ToDoItemAppService
+@inject ISnackbar Snackbar
+
+<MudDialog Class="transfer-dialog">
+    <TitleContent>
+        <MudItem Class="dialog-header">
+            <MudItem Class="dialog-header-left">
+                <MudItem Class="dialog-icon">
+                    <LucideIcon Name="clipboard-list" Stroke="var(--color-primary)" Size="28" StrokeWidth="1"></LucideIcon>
+                </MudItem>
+                <MudItem Class="dialog-title">
+                    <MudText Typo="Typo.subtitle1">AddToDoItem</MudText>
+                </MudItem>
+            </MudItem>
+
+            <MudIconButton OnClick="Close" Class="close-btn">
+                <LucideIcon Name="circle-x" Stroke="var(--color-icon)" Size="28"></LucideIcon>
+            </MudIconButton>
+        </MudItem>
+    </TitleContent>
+
+    <DialogContent>
+        <MudForm Model="_todoItem" @ref="_form" ValidationDelay="0">
+            <MudGrid Spacing="2">
+                <MudItem xs="12" sm="6" md="6">
+                    <MudInputLabel>Title</MudInputLabel>
+                    <MudTextField @bind-Value="_todoItem.Title" T="string" Variant="Variant.Outlined" For="@(() => _todoItem.Title)" />
+                </MudItem>
+
+                <MudItem xs="12" sm="6" md="6">
+                    <MudInputLabel>Code</MudInputLabel>
+                    <MudTextField @bind-Value="_todoItem.Code" T="string" Variant="Variant.Outlined" For="@(() => _todoItem.Code)" />
+                </MudItem>
+
+                <MudItem xs="12">
+                    <MudCheckBox @bind-Value="_todoItem.IsDone" Label="IsDone" Color="Color.Primary" />
+                </MudItem>
+            </MudGrid>
+
+            <MudDivider Class="custom-divider" Style="margin: 20px 0;"></MudDivider>
+
+            <MudItem Class="dialog-actions" Style="display: flex; justify-content: flex-end; gap: 10px;">
+                <MudButton Variant="Variant.Outlined" Color="Color.Error" OnClick="Close">Cancel</MudButton>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="AddAsync">
+                    AddToDoItem
+                </MudButton>
+            </MudItem>
+        </MudForm>
+    </DialogContent>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance mudDialogInstance { get; set; } = default!;
+
+    private MudForm _form = default!;
+    private CreateUpdateToDoItemDto _todoItem = new();
+
+    private void Close() => mudDialogInstance.Close();
+
+    private async Task AddAsync()
+    {
+        await _form.Validate();
+        if (!_form.IsValid)
+        {
+            return;
+        }
+
+        try
+        {
+            var result = await ToDoItemAppService.CreateAsync(_todoItem);
+            if (result != null)
+            {
+                Snackbar.Add("CreateSuccess", MudBlazor.Severity.Success);
+                mudDialogInstance.Close(DialogResult.Ok(result));
+                NavigationManager.Refresh(true);
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add(ex.Message, MudBlazor.Severity.Error);
+        }
+    }
+}

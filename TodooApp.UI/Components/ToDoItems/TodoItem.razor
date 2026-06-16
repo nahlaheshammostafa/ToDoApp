@@ -1,0 +1,82 @@
+﻿@page "/TodoItem"
+@using InfiniLore.Lucide
+@using MudBlazor
+@using TodoApp.UI.Components.ToDoItems
+@inject IDialogService DialogService
+
+<MudContainer Class="d-flex flex-column gap-3">
+    <MudItem xs="12" Class="d-flex flex-wrap align-items-center justify-content-between px-2 header-responsive">
+
+        <div class="d-flex align-items-center gap-3 header-actions">
+            <!-- Changed Onclick to OnClick -->
+            <MudButton StartIcon="@Icons.Material.Outlined.Add"
+                       IconColor="MudBlazor.Color.Inherit"
+                       Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       Class="rounded-2"
+                       OnClick="OpenCreateDialog">
+                Create TodoItem
+            </MudButton>
+        </div>
+        <div class="d-flex align-items-center gap-3 header-actions">
+            <!-- Changed Onclick to OnClick -->
+            <MudButton StartIcon="@Icons.Material.Outlined.Add"
+                       IconColor="MudBlazor.Color.Inherit"
+                       Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       Class="rounded-2"
+                       OnClick="OpenEditDialog">
+                Update TodoItem
+            </MudButton>
+        </div>
+        <div class="d-flex align-items-center gap-3 header-actions">
+            <!-- Changed Onclick to OnClick -->
+            <MudButton StartIcon="@Icons.Material.Outlined.Add"
+                       IconColor="MudBlazor.Color.Inherit"
+                       Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       Class="rounded-2"
+                       OnClick="OpenViewDialog">
+                View TodoItem
+            </MudButton>
+        </div>
+    </MudItem>
+</MudContainer>
+
+@code {
+    // Fixed spelling: OpenCreateDailog -> OpenCreateDialog
+    public async Task OpenCreateDialog()
+    {
+        var options = new DialogOptions
+        {
+            MaxWidth = MaxWidth.Small,
+            FullWidth = true // Often helpful for small dialog layouts
+        };
+
+        await DialogService.ShowAsync<CreateToDoItemDialog>("Create", options);
+    }
+
+    // Fixed spelling: OpenEditDailog -> OpenEditDialog
+    public async Task OpenEditDialog()
+    {
+        var options = new DialogOptions
+        {
+            MaxWidth = MaxWidth.Small,
+            FullWidth = true
+        };
+
+        await DialogService.ShowAsync<EditToDoItemDialog>("Edit", options);
+    }
+
+    // Fixed spelling: OpenViewDailog -> OpenViewDialog
+    public async Task OpenViewDialog()
+    {
+        var options = new DialogOptions
+        {
+            MaxWidth = MaxWidth.Small,
+            FullWidth = true
+        };
+
+        await DialogService.ShowAsync<ViewToDoItemDialog>("View", options);
+    }
+}
