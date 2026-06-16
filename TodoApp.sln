@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37216.2 d17.14
+VisualStudioVersion = 17.14.37216.2
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TodoApp.UI", "TodoApp.UI\TodoApp.UI.csproj", "{48DBC3EF-F8B0-44CB-B7BF-1ECE50FD7914}"
 EndProject
@@ -12,6 +12,14 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TodoApp.Infrastructure", "TodoApp.Infrastructure\TodoApp.Infrastructure.csproj", "{B1896B88-AD67-4EE2-ABDA-A9A14E956D47}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TodoApp.Api", "TodoApp.Api\TodoApp.Api.csproj", "{784E5A7C-E1D6-435B-B5C5-40BF5442C1D3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Permissions.Application", "Permissions\Permissions.Application\Permissions.Application.csproj", "{81CC8061-A29E-B322-AD9D-64D42E53BA2F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Permissions.Core", "Permissions\Permissions.Core\Permissions.Core.csproj", "{75337F91-B43F-02D2-A6CC-65C93B813BA9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Permissions.Data.EfCore", "Permissions\Permissions.Data.EfCore\Permissions.Data.EfCore.csproj", "{B8F8DA15-27F8-5A12-0562-3C338E41054D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Permissions", "Permissions", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -39,9 +47,26 @@ Global
 		{784E5A7C-E1D6-435B-B5C5-40BF5442C1D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{784E5A7C-E1D6-435B-B5C5-40BF5442C1D3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{784E5A7C-E1D6-435B-B5C5-40BF5442C1D3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{81CC8061-A29E-B322-AD9D-64D42E53BA2F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81CC8061-A29E-B322-AD9D-64D42E53BA2F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81CC8061-A29E-B322-AD9D-64D42E53BA2F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81CC8061-A29E-B322-AD9D-64D42E53BA2F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{75337F91-B43F-02D2-A6CC-65C93B813BA9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{75337F91-B43F-02D2-A6CC-65C93B813BA9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{75337F91-B43F-02D2-A6CC-65C93B813BA9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{75337F91-B43F-02D2-A6CC-65C93B813BA9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B8F8DA15-27F8-5A12-0562-3C338E41054D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B8F8DA15-27F8-5A12-0562-3C338E41054D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B8F8DA15-27F8-5A12-0562-3C338E41054D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B8F8DA15-27F8-5A12-0562-3C338E41054D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{81CC8061-A29E-B322-AD9D-64D42E53BA2F} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{75337F91-B43F-02D2-A6CC-65C93B813BA9} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{B8F8DA15-27F8-5A12-0562-3C338E41054D} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {DE920B74-865C-406C-A34F-52234DE4E635}
